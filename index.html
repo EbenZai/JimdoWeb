@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixed Navbar - Jimdo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .logo-box {
+            border: 3px solid #000;
+            padding: 8px 16px;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 1px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .logo-box:hover {
+            background-color: #000;
+            color: #fff;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: #4f46e5;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link:hover {
+            color: #4f46e5;
+        }
+        .nav-link.active {
+            color: #4f46e5;
+            font-weight: 600;
+        }
+        .nav-link.active::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+
+<header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+    <nav class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="flex justify-between items-center py-5">
+            
+            <a href="index.html" class="logo-box">JIMDO</a>
+
+            <button id="menuBtn" class="md:hidden text-3xl text-gray-800 hover:text-indigo-600 transition">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="hidden md:flex gap-8 items-center font-medium">
+                <li><a href="index.html" class="nav-link text-gray-800">Home</a></li>
+                <li><a href="biodata.html" class="nav-link text-gray-800">Biodata</a></li>
+                <li><a href="contact_us.html" class="nav-link text-gray-800">Contact</a></li>
+                <li><a href="posts.html" class="nav-link text-gray-800">Posts</a></li>
+                <li><a href="freepage.html" class="nav-link text-gray-800">Gallery</a></li>
+                <li>
+                    <a href="https://fti.unai.edu" target="_blank" 
+                       class="nav-link text-gray-800 flex items-center gap-1">
+                        FTI UNAI <i class="fas fa-external-link-alt text-xs"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.unai.edu" target="_blank" 
+                       class="nav-link text-gray-800 flex items-center gap-1">
+                        UNAI <i class="fas fa-external-link-alt text-xs"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden flex flex-col gap-4 py-4 text-lg font-medium">
+            <a href="index.html" class="py-2 border-b text-gray-800 hover:text-indigo-600 hover:pl-2 transition-all">Home</a>
+            <a href="biodata.html" class="py-2 border-b text-gray-800 hover:text-indigo-600 hover:pl-2 transition-all">Biodata</a>
+            <a href="contact_us.html" class="py-2 border-b text-gray-800 hover:text-indigo-600 hover:pl-2 transition-all">Contact</a>
+            <a href="posts.html" class="py-2 border-b text-gray-800 hover:text-indigo-600 hover:pl-2 transition-all">Posts</a>
+            <a href="freepage.html" class="py-2 border-b text-gray-800 hover:text-indigo-600 hover:pl-2 transition-all">Gallery</a>
+            <a href="https://fti.unai.edu" target="_blank" 
+               class="py-2 border-b text-gray-800 hover:text-indigo-600 hover:pl-2 transition-all flex items-center gap-1">
+                FTI UNAI <i class="fas fa-external-link-alt text-xs"></i>
+            </a>
+            <a href="https://www.unai.edu" target="_blank" 
+               class="py-2 text-gray-800 hover:text-indigo-600 hover:pl-2 transition-all flex items-center gap-1">
+                UNAI <i class="fas fa-external-link-alt text-xs"></i>
+            </a>
+        </div>
+    </nav>
+</header>
+
+<script>
+    const btn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    btn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!mobileMenu.contains(e.target) && !btn.contains(e.target)) {
+            mobileMenu.classList.add("hidden");
+        }
+    });
+</script>
+    <main>
+      
+        <section class="bg-gray-50 py-12 md:py-16">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight">from idea to a successful website—without the tech hassle</h1>
+                        <p class="text-gray-600 mb-6 text-lg">With Jimdo, you build more than just a professional website: You launch your online business with integrated tools for bookings, payments, and marketing. 100% GDPR compliant.</p>
+                        <a href="#" class="inline-block bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition font-medium mb-6">Start now for free</a>
+                        <ul class="space-y-3 text-sm">
+                            <li>✓ GDPR compliant - Servers in the European Union</li>
+                            <li>✓ Connected with Google & Meta - Customers find you</li>
+                            <li>✓ Try for free - No credit card required</li>
+                        </ul>
+                    </div>
+                    <div class="flex justify-center">
+                        <img src="images/HeroSlider1.webp" alt="Hero" class="max-w-md w-full rounded-lg">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="py-16 md:py-20">
+            <div class="max-w-6xl mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Which website do you need?</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-indigo-50 rounded-xl p-6 text-center hover:shadow-lg transition">
+                        <img src="images/branch_1_EN.webp" alt="Business" class="rounded-lg mb-4">
+                        <h3 class="text-xl font-bold mb-3">Business Website</h3>
+                        <p class="text-gray-600 mb-4">Your professional website with everything that attracts customers: from SEO tools to direct payment options.</p>
+                        <a href="#" class="text-gray-800 hover:underline font-medium">Start business website →</a>
+                    </div>
+                    <div class="bg-indigo-50 rounded-xl p-6 text-center hover:shadow-lg transition">
+                        <img src="images/branch_2_EN.webp" alt="Shop" class="rounded-lg mb-4">
+                        <h3 class="text-xl font-bold mb-3">Online Shop</h3>
+                        <p class="text-gray-600 mb-4">Sell online with secure payments and 0% transaction fees. Marketing tools included.</p>
+                        <a href="#" class="text-gray-800 hover:underline font-medium">Open shop →</a>
+                    </div>
+                    <div class="bg-indigo-50 rounded-xl p-6 text-center hover:shadow-lg transition">
+                        <img src="images/branch_3_EN.webp" alt="Service" class="rounded-lg mb-4">
+                        <h3 class="text-xl font-bold mb-3">Service Business</h3>
+                        <p class="text-gray-600 mb-4">Customers book appointments directly online, you get automatic notifications.</p>
+                        <a href="#" class="text-gray-800 hover:underline font-medium">Start service business →</a>
+                    </div>
+                </div>
+                <div class="text-center mt-10">
+                    <a href="#" class="inline-block bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition font-medium">Start now - it's free</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-blue-600 py-16 md:py-20">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-8 items-end">
+                    <div class="flex items-end">
+                        <img src="images/dividerDesktopEN.webp" alt="Dashboard" class="w-full">
+                    </div>
+                    <div class="text-white">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6">Everything included to grow your business</h2>
+                        <p class="text-xl text-blue-100">Jimdo is more than a website builder. It's your complete business platform with professional tools that save you time and generate revenue - without complicated technology.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="py-16 md:py-24">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <article class="text-center">
+                        <img src="images/icon.jpeg" alt="icon" class="w-16 h-16 mx-auto mb-4 rounded-full">
+                        <h3 class="text-xl font-bold mb-3">Manage bookings & appointments</h3>
+                        <p class="text-gray-600">Integrated booking tools let customers schedule appointments directly.</p>
+                    </article>
+                    <article class="text-center">
+                        <img src="images/download.png" alt="icon" class="w-16 h-16 mx-auto mb-4 rounded-full">
+                        <h3 class="text-xl font-bold mb-3">Harness marketing power</h3>
+                        <p class="text-gray-600">Connect your website with Google Ads, Facebook, Instagram & more.</p>
+                    </article>
+                    <article class="text-center">
+                        <img src="images/images.png" alt="icon" class="w-16 h-16 mx-auto mb-4 rounded-full">
+                        <h3 class="text-xl font-bold mb-3">Get found online</h3>
+                        <p class="text-gray-600">SEO tools ensure your ideal customers find you – locally and nationally.</p>
+                    </article>
+                    <article class="text-center">
+                        <img src="images/images.jpeg" alt="icon" class="w-16 h-16 mx-auto mb-4 rounded-full">
+                        <h3 class="text-xl font-bold mb-3">Accept payments</h3>
+                        <p class="text-gray-600">Accept all common payment methods directly on your website.</p>
+                    </article>
+                    <article class="text-center">
+                        <img src="images/diagram.jpeg" alt="icon" class="w-16 h-16 mx-auto mb-4 rounded-full">
+                        <h3 class="text-xl font-bold mb-3">Understand & use data</h3>
+                        <p class="text-gray-600">See where your visitors come from and what interests them.</p>
+                    </article>
+                    <article class="text-center">
+                        <img src="images/pesan.png" alt="icon" class="w-16 h-16 mx-auto mb-4 rounded-full">
+                        <h3 class="text-xl font-bold mb-3">Build customer relationships</h3>
+                        <p class="text-gray-600">From contact forms to social media integration.</p>
+                    </article>
+                </div>
+                <div class="text-center mt-12">
+                    <a href="#" class="inline-block bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition font-medium">Discover all features</a>
+                </div>
+            </div>
+        </section>
+        <section class="bg-gray-50 py-16 md:py-20">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <article>
+                        <p class="text-2xl md:text-3xl font-bold mb-6">"The booking tool really takes loads off my work. No email ping-pong, no phone stress."</p>
+                        <p class="text-gray-600 mb-4">Tahimi Glaser,<br>Psychological Counselor</p>
+                        <a href="#" class="text-gray-800 hover:underline block mb-4">Explore my success story</a>
+                        <a href="#" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition">See more success stories</a>
+                    </article>
+                    <article>
+                        <img src="images/bookingDesktopEN.webp" alt="Success Story" class="rounded-lg w-full">
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="bg-blue-600 py-16 md:py-20">
+            <div class="max-w-6xl mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-10">Created with Jimdo—by people like you</h2>
+                <div class="flex gap-4 overflow-x-auto pb-4">
+                    <img src="images/1.webp" alt="Example 1" class="rounded-lg flex-shrink-0 w-64">
+                    <img src="images/2.webp" alt="Example 2" class="rounded-lg flex-shrink-0 w-64">
+                    <img src="images/3.webp" alt="Example 3" class="rounded-lg flex-shrink-0 w-64">
+                    <img src="images/4.webp" alt="Example 4" class="rounded-lg flex-shrink-0 w-64">
+                    <img src="images/5.webp" alt="Example 5" class="rounded-lg flex-shrink-0 w-64">
+                    <img src="images/6.webp" alt="Example 6" class="rounded-lg flex-shrink-0 w-64">
+                    <img src="images/7.webp" alt="Example 7" class="rounded-lg flex-shrink-0 w-64">
+                </div>
+            </div>
+        </section>
+        <section class="bg-gray-100 py-16 md:py-20">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <article>
+                        <img src="images/jimdoConnect.webp" alt="Community" class="rounded-lg w-full">
+                    </article>
+                    <article>
+                        <h2 class="text-2xl font-bold mb-4"><strong>JIMDO</strong><br>CONNECT</h2>
+                        <h3 class="text-3xl font-bold mb-4">Grow together:<br>The Jimdo Community</h3>
+                        <p class="text-gray-600 mb-6">Jimdo Community is where self-employed learn from each other and grow together.</p>
+                        <a href="#" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition">Join JIMDOConnect</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="py-16 md:py-20">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <article>
+                        <p class="text-2xl font-bold mb-4">"Your success drives us"</p>
+                        <p class="text-gray-600 mb-4">Matthias "Matze" Henze,<br>CEO and Founder of Jimdo:</p>
+                        <p class="text-gray-600 mb-6">"Success means something different to everyone. With Jimdo, you get the tools that match your exact goals."</p>
+                        <a href="#" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition">Start your journey today</a>
+                    </article>
+                    <article>
+                        <img src="images/matze_target_desktop.webp" alt="CEO" class="rounded-lg w-full">
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="bg-gray-900 text-white py-16 text-center">
+            <div class="max-w-4xl mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Just get started</h2>
+                <p class="text-xl text-gray-300 mb-8">No credit card needed. Online in minutes.</p>
+                <a href="#" class="inline-block bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition font-medium">Try for free</a>
+            </div>
+        </section>
+        <section class="py-12 bg-gray-50">
+            <div class="max-w-6xl mx-auto px-6 text-center">
+                <h3 class="text-2xl font-bold mb-6">Our Partners</h3>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="https://fti.unai.edu" target="_blank" class="inline-block bg-white px-6 py-3 rounded-lg shadow hover:shadow-lg transition border border-gray-200">
+                        <span class="font-semibold text-gray-800">FTI UNAI</span>
+                    </a>
+                    <a href="https://www.unai.edu" target="_blank" class="inline-block bg-white px-6 py-3 rounded-lg shadow hover:shadow-lg transition border border-gray-200">
+                        <span class="font-semibold text-gray-800">UNAI Website</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-white border-t border-gray-200 py-12">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="logo-box mb-4">JIMDO</div>
+                    <div class="flex gap-3">
+                        <a href="#" class="text-gray-800 hover:text-blue-600"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-800 hover:text-blue-600"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-800 hover:text-blue-600"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="text-gray-800 hover:text-blue-600"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-3">Products</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#website" class="text-gray-600 hover:text-blue-600">Website</a></li>
+                        <li><a href="#store" class="text-gray-600 hover:text-blue-600">Online Store</a></li>
+                        <li><a href="#domain" class="text-gray-600 hover:text-blue-600">Domain</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-3">About us</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about" class="text-gray-600 hover:text-blue-600">About Jimdo</a></li>
+                        <li><a href="#careers" class="text-gray-600 hover:text-blue-600">Careers</a></li>
+                        <li><a href="biodata.html" class="text-gray-600 hover:text-blue-600">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-3">Service</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#blog" class="text-gray-600 hover:text-blue-600">Jimdo Blog</a></li>
+                        <li><a href="#help" class="text-gray-600 hover:text-blue-600">Help Center</a></li>
+                        <li><a href="contact_us.html" class="text-gray-600 hover:text-blue-600">Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 pt-6 flex flex-wrap justify-between items-center text-sm">
+                <div class="flex flex-wrap gap-4 text-gray-600">
+                    <a href="#legal" class="hover:text-blue-600">Legal notice</a>
+                    <a href="#terms" class="hover:text-blue-600">Terms of Service</a>
+                    <a href="#privacy" class="hover:text-blue-600">Privacy Policy</a>
+                </div>
+                <div class="flex gap-2">
+                    <a href="#"><img src="images/inggris.png" alt="English" class="w-7 h-7 rounded-full"></a>
+                    <a href="#"><img src="images/amerika.png" alt="US" class="w-7 h-7 rounded-full"></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

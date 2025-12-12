@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixed Navbar - Jimdo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .logo-box {
+            border: 3px solid #000;
+            padding: 8px 16px;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 1px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .logo-box:hover {
+            background-color: #000;
+            color: #fff;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: #4f46e5;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link:hover {
+            color: #4f46e5;
+        }
+        .nav-link.active {
+            color: #4f46e5;
+            font-weight: 600;
+        }
+        .nav-link.active::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+
+<header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+    <nav class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="flex justify-between items-center py-5">
+            
+            <a href="index.html" class="logo-box">JIMDO</a>
+
+            <button id="menuBtn" class="md:hidden text-3xl text-gray-800 hover:text-indigo-600 transition">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="hidden md:flex gap-8 items-center font-medium">
+                <li><a href="index.html" class="nav-link text-gray-800">Home</a></li>
+                <li><a href="biodata.html" class="nav-link text-gray-800">Biodata</a></li>
+                <li><a href="contact_us.html" class="nav-link text-gray-800">Contact</a></li>
+                <li><a href="posts.html" class="nav-link text-gray-800">Posts</a></li>
+                <li><a href="freepage.html" class="nav-link text-gray-800">Gallery</a></li>
+                <li>
+                    <a href="https://fti.unai.edu" target="_blank" 
+                       class="nav-link text-gray-800 flex items-center gap-1">
+                        FTI UNAI <i class="fas fa-external-link-alt text-xs"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.unai.edu" target="_blank" 
+                       class="nav-link text-gray-800 flex items-center gap-1">
+                        UNAI <i class="fas fa-external-link-alt text-xs"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden flex flex-col gap-4 py-4 text-lg font-medium">
+            <a href="index.html" class="py-2 border-b text-gray-800 hover:text-indigo-600 hover:pl-2 transition-all">Home</a>
+            <a href="biodata.html" class="py-2 border-b text-gray-800 hover:text-indigo-600 hover:pl-2 transition-all">Biodata</a>
+            <a href="contact_us.html" class="py-2 border-b text-gray-800 hover:text-indigo-600 hover:pl-2 transition-all">Contact</a>
+            <a href="posts.html" class="py-2 border-b text-gray-800 hover:text-indigo-600 hover:pl-2 transition-all">Posts</a>
+            <a href="freepage.html" class="py-2 border-b text-gray-800 hover:text-indigo-600 hover:pl-2 transition-all">Gallery</a>
+            <a href="https://fti.unai.edu" target="_blank" 
+               class="py-2 border-b text-gray-800 hover:text-indigo-600 hover:pl-2 transition-all flex items-center gap-1">
+                FTI UNAI <i class="fas fa-external-link-alt text-xs"></i>
+            </a>
+            <a href="https://www.unai.edu" target="_blank" 
+               class="py-2 text-gray-800 hover:text-indigo-600 hover:pl-2 transition-all flex items-center gap-1">
+                UNAI <i class="fas fa-external-link-alt text-xs"></i>
+            </a>
+        </div>
+    </nav>
+</header>
+
+<script>
+    const btn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    btn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!mobileMenu.contains(e.target) && !btn.contains(e.target)) {
+            mobileMenu.classList.add("hidden");
+        }
+    });
+</script>
+    <main class="py-16 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="text-sm font-semibold text-indigo-600 uppercase tracking-wide mb-2">Student Profile</p>
+                <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-3">Eben Heyjer Zai</h1>
+                <p class="text-xl text-gray-600">Mahasiswa Teknik Informatika</p>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-8 mb-8 hover:shadow-xl transition-shadow duration-300">
+                <div class="flex flex-col md:flex-row gap-8 items-center md:items-start">
+                    <div class="flex-shrink-0">
+                        <div class="relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-300"></div>
+                            <img src="images/WIN_20250903_10_03_55_Pro.jpg" 
+                                 alt="Eben Heyjer Zai" 
+                                 class="relative w-56 h-56 rounded-xl object-cover shadow-md group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                            <span class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600">
+                                <i class="fas fa-user"></i>
+                            </span>
+                            Informasi Personal
+                        </h2>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                                <span class="font-semibold text-gray-700 w-24">Nama:</span>
+                                <span class="text-gray-900">Eben Heyjer Zai</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                                <span class="font-semibold text-gray-700 w-24">NIM:</span>
+                                <span class="text-gray-900">2481014</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                                <span class="font-semibold text-gray-700 w-24">Fakultas:</span>
+                                <span class="text-gray-900">Teknologi Informasi</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                                <span class="font-semibold text-gray-700 w-24">Prodi:</span>
+                                <span class="text-gray-900">Teknik Informatika</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-8 mb-8 hover:shadow-xl transition-shadow duration-300">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                    <span class="w-10 h-10 bg-pink-100 rounded-lg flex items-center justify-center text-pink-600">
+                        <i class="fas fa-heart"></i>
+                    </span>
+                    Hobi & Minat
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center p-6 bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl border border-purple-100 hover:border-purple-300 hover:shadow-md hover:-translate-y-1 transition-all duration-300 group">
+                        <div class="text-5xl mb-3 group-hover:scale-110 transition-transform duration-300">🎮</div>
+                        <p class="font-bold text-gray-900 text-lg">Gaming</p>
+                        <p class="text-sm text-gray-600 mt-1">MOBA & FREEFIRE</p>
+                    </div>
+                    <div class="text-center p-6 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl border border-blue-100 hover:border-blue-300 hover:shadow-md hover:-translate-y-1 transition-all duration-300 group">
+                        <div class="text-5xl mb-3 group-hover:scale-110 transition-transform duration-300">💻</div>
+                        <p class="font-bold text-gray-900 text-lg">Coding</p>
+                        <p class="text-sm text-gray-600 mt-1">Web Development</p>
+                    </div>
+                    <div class="text-center p-6 bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl border border-green-100 hover:border-green-300 hover:shadow-md hover:-translate-y-1 transition-all duration-300 group">
+                        <div class="text-5xl mb-3 group-hover:scale-110 transition-transform duration-300">⚽</div>
+                        <p class="font-bold text-gray-900 text-lg">Football</p>
+                        <p class="text-sm text-gray-600 mt-1">Winger & Playmaker</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-8 mb-8 hover:shadow-xl transition-shadow duration-300">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                    <span class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600">
+                        <i class="fas fa-code"></i>
+                    </span>
+                    Skills
+                </h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="text-center p-5 bg-gradient-to-br from-orange-50 to-red-50 rounded-xl border border-orange-200 hover:border-orange-400 hover:shadow-md hover:-translate-y-1 transition-all duration-300 group">
+                        <div class="text-4xl mb-2 group-hover:scale-110 transition-transform duration-300">🌐</div>
+                        <p class="font-bold text-gray-900">HTML</p>
+                    </div>
+                    <div class="text-center p-5 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-200 hover:border-blue-400 hover:shadow-md hover:-translate-y-1 transition-all duration-300 group">
+                        <div class="text-4xl mb-2 group-hover:scale-110 transition-transform duration-300">🎨</div>
+                        <p class="font-bold text-gray-900">CSS</p>
+                    </div>
+                    <div class="text-center p-5 bg-gradient-to-br from-yellow-50 to-amber-50 rounded-xl border border-yellow-200 hover:border-yellow-400 hover:shadow-md hover:-translate-y-1 transition-all duration-300 group">
+                        <div class="text-4xl mb-2 group-hover:scale-110 transition-transform duration-300">⚡</div>
+                        <p class="font-bold text-gray-900">JavaScript</p>
+                    </div>
+                    <div class="text-center p-5 bg-gradient-to-br from-cyan-50 to-teal-50 rounded-xl border border-cyan-200 hover:border-cyan-400 hover:shadow-md hover:-translate-y-1 transition-all duration-300 group">
+                        <div class="text-4xl mb-2 group-hover:scale-110 transition-transform duration-300">🎯</div>
+                        <p class="font-bold text-gray-900">Tailwind CSS</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl shadow-xl p-8 md:p-10 text-white hover:shadow-2xl transition-shadow duration-300">
+                <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                    <i class="fas fa-quote-left text-3xl opacity-70"></i>
+                    Pengalaman Saya di Mata Kuliah Ini
+                </h2>
+                <div class="space-y-4 text-lg leading-relaxed">
+                    <p class="italic">
+                       “This Web Programming course has given me a lot of new insights, especially in understanding the lessons related to front-end development. From previously knowing only basic HTML, I can now start building modern, responsive, and structured website layouts using Tailwind CSS and JavaScript.”
+                     <div class="mt-6 pt-4 border-t border-white/20">
+                        <p class="font-bold text-xl">— Eben Heyjer Zai</p>
+                        <p class="text-indigo-100">Mahasiswa Teknik Informatika 2024/2025</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    <footer class="bg-white border-t border-gray-200 py-12 mt-24">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="logo-box mb-4">JIMDO</div>
+                    <div class="flex gap-3">
+                        <a href="#" class="text-gray-800 hover:text-blue-600 transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-800 hover:text-blue-600 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-800 hover:text-blue-600 transition"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="text-gray-800 hover:text-blue-600 transition"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-3">Products</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#website" class="text-gray-600 hover:text-blue-600 transition">Website</a></li>
+                        <li><a href="#store" class="text-gray-600 hover:text-blue-600 transition">Online Store</a></li>
+                        <li><a href="#domain" class="text-gray-600 hover:text-blue-600 transition">Domain</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-3">About us</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about" class="text-gray-600 hover:text-blue-600 transition">About Jimdo</a></li>
+                        <li><a href="#careers" class="text-gray-600 hover:text-blue-600 transition">Careers</a></li>
+                        <li><a href="biodata.html" class="text-gray-600 hover:text-blue-600 transition">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-3">Service</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="text-gray-600 hover:text-blue-600 transition">Home</a></li>
+                        <li><a href="#help" class="text-gray-600 hover:text-blue-600 transition">Help Center</a></li>
+                        <li><a href="contact_us.html" class="text-gray-600 hover:text-blue-600 transition">Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 pt-6 flex flex-wrap justify-between items-center text-sm">
+                <div class="flex flex-wrap gap-4 text-gray-600">
+                    <a href="#legal" class="hover:text-blue-600 transition">Legal notice</a>
+                    <a href="#terms" class="hover:text-blue-600 transition">Terms of Service</a>
+                    <a href="#privacy" class="hover:text-blue-600 transition">Privacy Policy</a>
+                </div>
+                <div class="flex gap-2">
+                    <a href="#"><img src="images/inggris.png" alt="English" class="w-7 h-7 rounded-full"></a>
+                    <a href="#"><img src="images/amerika.png" alt="US" class="w-7 h-7 rounded-full"></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
